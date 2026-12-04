@@ -315,12 +315,6 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
   display: none;
 }
 .part-answer.show { display: block; }
-.video-list { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: clamp(13px, 2vw, 14px); line-height: 1.45; }
-.video-codes { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--teal3); background: #e6f1f5; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
-.video-link { color: var(--teal3); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.video-link:hover { color: var(--teal2); }
-.video-len { color: var(--muted); font-size: 12px; white-space: nowrap; }
-.video-more { font-size: 13px; font-weight: 700; color: var(--teal2); }
 .btn-video { background: #fff4d6; color: #5c3b00; border: 1px solid #f0d089; text-decoration: none; display: inline-block; }
 .btn-video:hover { background: #ffe9a8; }
 .part-hint {
@@ -365,6 +359,7 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
       </a>
     </div>
   </div>
+  <p style="margin:22px 0 8px;text-align:center;font-size:14px;color:#4F6472;">Reviewing before a Checkpoint Check? Browse every skill video in the <a href="VideoLibrary.html" style="color:#0a3f52;font-weight:700;">CalcBridge Video Library</a>.</p>
 </div>
 
 <script>
@@ -1505,22 +1500,6 @@ function showResult(p, i) {
         </div>
       </div>
     </div>`;
-  }
-
-  // Worked-example videos for this problem's skills
-  if (p.parts && p.parts.length) {
-    const seen = new Set(), vids = [];
-    p.parts.forEach(pt => { const v = VIDEOS[pt.code]; if (v && !seen.has(v[0])) { seen.add(v[0]); vids.push({ codes: [pt.code], v }); } else if (v) { vids.find(x => x.v[0] === v[0]).codes.push(pt.code); } });
-    if (vids.length) {
-      html += `<div class="resource-row">
-      <div class="resource-icon icon-app" aria-hidden="true">▶️</div>
-      <div class="resource-content">
-        <div class="resource-label">Watch a worked example</div>
-        <ul class="video-list">${vids.map(x => `<li><span class="video-codes">${x.codes.join(', ')}</span> <a class="video-link" href="https://youtu.be/${x.v[0]}" target="_blank" rel="noopener" aria-label="Watch: ${x.v[1].replace(/"/g, '&quot;')}, ${x.v[2]}, opens YouTube in a new tab">${x.v[1]}</a> <span class="video-len">${x.v[2]}</span></li>`).join('')}</ul>
-        <a class="video-more" href="VideoLibrary.html#test-${currentTest.toLowerCase()}" target="_blank" rel="noopener">Browse all Test ${currentTest} videos in the Video Library →</a>
-      </div>
-    </div>`;
-    }
   }
 
   // Legacy AI prompts section (for items that have topic-level prompts)
