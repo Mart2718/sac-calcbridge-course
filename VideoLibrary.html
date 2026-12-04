@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Library · CalcBridge</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:   #0D5C73;
+    --teal2:  #1B7A96;
+    --teal3:  #0a3f52;
+    --orange: #D4622A;
+    --yellow: #FFD166;
+    --bg:     #F4F7F9;
+    --text:   #1A2A33;
+    --muted:  #4F6472;
+    --border: #D0DDE5;
+    --a: #2a9bbf; --b: #D4622A; --c: #8B5CF6; --d: #2E7D32;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text);
+         font-size: 16px; line-height: 1.6; }
+  a { color: var(--teal); }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: #fff; color: var(--text);
+          padding: 10px 14px; z-index: 200; }
+  .skip:focus { left: 12px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  /* ── Header (matches the Diagnostic pages) ── */
+  .site-header { background: var(--teal); color: white; }
+  .header-inner { max-width: 960px; margin: 0 auto; padding: 28px 24px 20px; }
+  .header-eyebrow { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+                    opacity: .85; margin-bottom: 4px; }
+  .header-title { font-size: 28px; font-weight: 700; margin-bottom: 2px; }
+  .header-page { font-size: 17px; font-weight: 500; opacity: .92; margin-top: 2px; }
+  .header-sub { font-size: 14px; opacity: .88; }
+  .header-nav { background: var(--teal2); }
+  .header-nav-inner { max-width: 960px; margin: 0 auto; padding: 0 24px;
+                      display: flex; gap: 6px 24px; flex-wrap: wrap; }
+  .nav-link { color: rgba(255,255,255,.92); text-decoration: none; font-size: 13px;
+              padding: 10px 0; display: inline-block; border-bottom: 3px solid transparent; }
+  .nav-link:hover, .nav-link.active { color: #fff; border-bottom-color: var(--yellow); }
+
+  /* ── Search + tabs ── */
+  .toolbar { background: white; border-bottom: 2px solid var(--border);
+             position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .toolbar-inner { max-width: 960px; margin: 0 auto; padding: 14px 24px 0; }
+  .search { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .search label { font-weight: 700; font-size: 14px; color: var(--teal3); width: 100%; }
+  .search input { flex: 1 1 280px; font: inherit; font-size: 16px; padding: 10px 14px; min-height: 46px;
+                  border: 2px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); }
+  .search input:focus { border-color: var(--teal2); }
+  .search button { font: inherit; font-weight: 700; min-height: 46px; padding: 0 18px; border-radius: 10px;
+                   border: 2px solid var(--teal2); background: #fff; color: var(--teal3); cursor: pointer; }
+  .tabs { display: flex; gap: 4px; overflow-x: auto; margin-top: 12px; }
+  .tab { flex: none; font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 10px 14px;
+         border: none; border-bottom: 4px solid transparent; background: transparent; color: var(--muted); cursor: pointer; }
+  .tab:hover { color: var(--teal3); }
+  .tab[aria-selected="true"] { color: var(--teal3); border-bottom-color: var(--orange); }
+  .tab .n { font-weight: 400; margin-left: 4px; }
+
+  /* ── Content ── */
+  .main { max-width: 960px; margin: 0 auto; padding: 22px 24px 40px; }
+  .intro { color: var(--muted); max-width: 70ch; margin-bottom: 6px; }
+  .status { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+  .diag { margin-bottom: 34px; }
+  .diag-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+               padding-bottom: 8px; margin-bottom: 14px; border-bottom: 2px solid var(--border); }
+  .diag-head h2 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 26px; color: var(--teal3); }
+  .diag-head .count { font-size: 14px; color: var(--muted); }
+  .grid { list-style: none; display: grid; gap: 12px;
+          grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+  .card { background: white; border: 1px solid var(--border); border-top: 4px solid var(--a);
+          border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .card.B { border-top-color: var(--b); } .card.C { border-top-color: var(--c); } .card.D { border-top-color: var(--d); }
+  .code { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--teal); }
+  .card h3 { font-size: 17px; line-height: 1.3; color: var(--text); }
+  .ex { font-size: 14px; color: var(--muted); }
+  .vid { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border);
+         display: flex; gap: 10px; align-items: flex-start; }
+  .vid svg { flex: none; width: 26px; height: 26px; color: var(--teal2); }
+  .vid a { flex: 1; font-weight: 700; font-size: 15px; line-height: 1.35;
+           text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .len { flex: none; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .empty { background: white; border: 2px dashed var(--border); border-radius: 12px; padding: 22px; }
+  .empty h2 { font-size: 18px; color: var(--teal3); margin-bottom: 4px; }
+
+  .footer { max-width: 960px; margin: 0 auto; padding: 20px 24px 36px; border-top: 1px solid var(--border);
+            font-size: 14px; color: var(--muted); }
+  .footer p { margin: 4px 0; }
+  @media (max-width: 600px) { .header-title { font-size: 24px; } .main, .toolbar-inner, .header-inner { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to the videos</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-eyebrow">Santa Ana College &nbsp;·&nbsp; Mathematics Department</div>
+    <div class="header-title">CalcBridge Math Academy</div>
+    <h1 class="header-page">Video Library</h1>
+    <div class="header-sub">One short video for every skill on the four diagnostics</div>
+  </div>
+  <nav class="header-nav" aria-label="CalcBridge pages"><div class="header-nav-inner"><a class="nav-link" href="index.html">&#x2302; Home</a>
+<a class="nav-link" href="DiagnosticA_Algebra.html">Test A: Algebra</a>
+<a class="nav-link" href="DiagnosticB_AnalyticGeometry.html">Test B: Analytic Geometry</a>
+<a class="nav-link" href="DiagnosticC_Functions.html">Test C: Functions</a>
+<a class="nav-link" href="DiagnosticD_Trigonometry.html">Test D: Trigonometry</a>
+<a class="nav-link active" href="VideoLibrary.html" aria-current="page">&#9654; Video Library</a>
+</div></nav>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <form class="search" role="search" id="sf">
+      <label for="q">Search by skill code, topic or problem</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Try: factor, A4b, slope, radians, piecewise">
+      <button type="button" id="clr">Clear</button>
+    </form>
+    <div class="tabs" role="tablist" aria-label="Diagnostics" id="tabs"></div>
+  </div>
+</div>
+
+<main class="main" id="results" tabindex="-1">
+  <p class="intro">Missed a problem on a diagnostic? Find its skill code below, watch the worked example, then try the problem again. The same video is on the <strong>Help</strong> button for that problem in MyOpenMath.</p>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div id="out"></div>
+</main>
+
+<div class="footer">
+  <p>Videos by James Sousa, <a href="https://mathispower4u.com" target="_blank" rel="noopener">Mathispower4u</a>, except A3e (Cube of a binomial), by Brian McLogan. Each video opens on YouTube.</p>
+  <p>This library was drafted using Claude (Anthropic), with guidance, review and editing by Dr. Marty Romero. Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
+  <p>CalcBridge Foundations · Santa Ana College · Mathematics Department · Questions? Contact Dr. Romero at <a href="mailto:romero_martin@sac.edu">romero_martin@sac.edu</a></p>
+</div>
+
+<script>
+{
+const DATA = {"A": {"title": "Diagnostic A: Algebra", "short": "Algebra", "skills": [{"code": "A1a", "skill": "Negative base, even exponent", "example": "Evaluate (-2)^6", "id": "qB5PZzmjenI", "len": "2:59", "title": "Ex: Evaluating Negative Numbers Raised to Powers"}, {"code": "A1b", "skill": "Negative sign outside the exponent", "example": "Evaluate -5^2", "id": "qB5PZzmjenI", "len": "2:59", "title": "Ex: Evaluating Negative Numbers Raised to Powers"}, {"code": "A1c", "skill": "Negative exponent = reciprocal", "example": "Evaluate 2^(-5)", "id": "wjhilcad4J4", "len": "4:41", "title": "Simplify Basic Expressions with Negative Exponents: -8^(-3), (-8)^(-3), 5y^(-1), (5y)^(-1)"}, {"code": "A1d", "skill": "Quotient rule for exponents", "example": "Evaluate 3^10 ÷ 3^8", "id": "M4ERfViUEpA", "len": "4:08", "title": "Ex: Simplify Exponential Expressions - Quotient Rule"}, {"code": "A1e", "skill": "Fraction raised to a negative exponent", "example": "Evaluate (3/5)^(-2)", "id": "e5PJ9dCsV7I", "len": "5:54", "title": "Ex: Negative Exponents - Fractions with Powers Raised to Powers"}, {"code": "A1f", "skill": "Rational (fractional) exponents", "example": "Evaluate 27^(-2/3)", "id": "_4xfC8EO-lg", "len": "5:09", "title": "Ex 1: Simplify an Expression with a Negative Rational Exponent"}, {"code": "A2a", "skill": "Simplify radical expressions", "example": "Simplify √75 − √12", "id": "6MogonN1PRQ", "len": "5:07", "title": "Subtracting Radicals That Requires Simplifying"}, {"code": "A2b", "skill": "Product of powers with parentheses", "example": "Simplify (2x²y)(3xy²)²", "id": "ESll81x3CSE", "len": "6:07", "title": "Ex: Simplify Exponential Expressions - Product and Power Rule"}, {"code": "A2c", "skill": "Simplify quotients with negative exponents", "example": "Simplify (x³y⁻²)/(x⁻¹y⁴)", "id": "So4TL4qTwfU", "len": "4:53", "title": "Ex: Simplify Quotients with Different Bases and Negative Exponents"}, {"code": "A3a", "skill": "Distributive property", "example": "Expand 3x(2x² − 5x + 4)", "id": "o5n1-J5dgcA", "len": "8:32", "title": "Multiplying Polynomials"}, {"code": "A3b", "skill": "Multiply two binomials (FOIL)", "example": "Expand (3x − 2)(2x + 5)", "id": "_MrdEFnXNGA", "len": "4:17", "title": "Multiply Binomials Using the FOIL Acronym"}, {"code": "A3c", "skill": "Difference of squares with radicals", "example": "Expand (√x + √y)(√x − √y)", "id": "nm5OIeRGz-I", "len": "4:02", "title": "Ex: Multiply Radical Conjugates - Square Roots"}, {"code": "A3d", "skill": "Perfect square binomial", "example": "Expand (3x − 4)²", "id": "YCRNisuAKVI", "len": "2:36", "title": "Find The Square of a Binomials (09x-53)"}, {"code": "A3e", "skill": "Cube of a binomial", "example": "Expand (x + 2)³", "id": "9Ez1Hs5HhyQ", "len": "2:52", "title": "How to expand a binomial raised to the 3 power"}, {"code": "A4a", "skill": "Factor a difference of squares", "example": "Factor 9x² − 16", "id": "Li9IBp5HrFA", "len": "4:19", "title": "Ex: Factor a Difference of Squares"}, {"code": "A4b", "skill": "Factor a trinomial with leading coefficient ≠ 1", "example": "Factor 6x² + 7x − 3", "id": "KW05tQdgDTk", "len": "4:22", "title": "Ex: Factor Trinomials When A is NOT Equal to 1 - Grouping Method"}, {"code": "A4c", "skill": "Factor by grouping", "example": "Factor x³ + 2x² − 3x − 6", "id": "RR5nj7RFSiU", "len": "3:37", "title": "Ex 2: Intro to Factor By Grouping Technique"}, {"code": "A4d", "skill": "Factor a sum of cubes", "example": "Factor 8x³ + 27", "id": "tFSEpOB262M", "len": "3:18", "title": "Ex 1: Factor a Sum or Difference of Cubes"}, {"code": "A4e", "skill": "Factor with fractional exponents", "example": "Factor x^(1/2) − x^(3/2)", "id": "R6BzjR2O4z8", "len": "6:41", "title": "Factor Expressions with Fractional Exponents"}, {"code": "A4f", "skill": "GCF, then difference of squares", "example": "Factor 3x² − 48", "id": "-D8rtYiXaZY", "len": "3:06", "title": "Ex: Factor a Difference of Squares with a Common Factor"}, {"code": "A5a", "skill": "Simplify rational expressions by factoring", "example": "Simplify (x² + 3x − 10)/(x² − x − 2)", "id": "pG8bBkzdCPk", "len": "5:43", "title": "Simplify Rational Expressions: (linear/quad) and (quad/quad)"}, {"code": "A5b", "skill": "Multiply rational expressions", "example": "Simplify [(x² − 4)/(x + 3)]·[(x + 3)/(x − 2)]", "id": "Hj6gF1SNttk", "len": "6:41", "title": "Multiply Rational Expressions and Give the Domain"}, {"code": "A5c", "skill": "Add rational expressions with different denominators", "example": "Compute 3/(x + 2) + 5/(x − 2)", "id": "Wk8ZZhE9ZjI", "len": "3:46", "title": "Add Rational Expressions with Unlike Denominators and Give the Domain (Mono Denom)"}, {"code": "A5d", "skill": "Simplify a complex fraction", "example": "Simplify [1/x − 1/y]/[(y − x)/xy]", "id": "fAaqo8gGW9Y", "len": "5:49", "title": "Ex 2: Simplify a Complex Fraction (Variables)"}, {"code": "A6a", "skill": "Rationalize a two-term denominator", "example": "Rationalize 1/(3 + √5)", "id": "vINRIRgeKqU", "len": "4:42", "title": "Ex: Rationalize the Denominator of a Radical Expression - Conjugate"}, {"code": "A6b", "skill": "Rationalize the numerator", "example": "Rationalize (√(x + h) − √x)/h", "id": "on_fe-fxDng", "len": "5:50", "title": "Determine a Limit Algebraically: Rationalize the Numerator"}, {"code": "A7a", "skill": "Complete the square (leading coefficient 1)", "example": "Rewrite x² + 6x + 2 as (x + h)² + k", "id": "GGaBapsvwiM", "len": "0:53", "title": "Quadratic Function: Standard Form to Vertex Form (a=1)"}, {"code": "A7b", "skill": "Complete the square (leading coefficient ≠ 1)", "example": "Rewrite 2x² − 8x + 3 as a(x + h)² + k", "id": "-ZhdzLEwUKY", "len": "4:02", "title": "Ex: Write a Given Quadratic Function in Vertex Form (a not 1, no fractions)"}, {"code": "A8a", "skill": "Solve a linear equation", "example": "Solve 3(2x − 4) = 5x + 1", "id": "YqiJU1b1GDY", "len": "4:30", "title": "Ex: Solving Linear Equations in One Variable with Parentheses"}, {"code": "A8b", "skill": "Solve a rational equation", "example": "Solve 3/(x − 2) + 1 = 4/(x − 2)", "id": "gGA-dF_aQQQ", "len": "6:13", "title": "Solve Rational Equations with Like Denominators"}, {"code": "A8c", "skill": "Solve a quadratic by factoring", "example": "Solve x² − 5x + 6 = 0", "id": "zc2CpyRtjvY", "len": "7:34", "title": "Solving Quadratic Equations by Factoring"}, {"code": "A8d", "skill": "Solve a quadratic with the quadratic formula", "example": "Solve 2x² − 3x − 1 = 0", "id": "Nwx4ZO9Hopk", "len": "4:17", "title": "Ex1: Quadratic Formula - Two Real Irrational Solutions"}, {"code": "A8e", "skill": "Solve a polynomial equation by substitution", "example": "Solve x⁴ − 5x² + 4 = 0", "id": "EGktYcwBnxc", "len": "4:23", "title": "Solve an Equation in Quadratic Form Using Substitution and Factoring (Degree 4, All Solutions)"}, {"code": "A8f", "skill": "Solve an absolute value equation", "example": "Solve |3x − 2| = 7", "id": "U-7fF-W8_xE", "len": "2:53", "title": "Ex 1: Solving Absolute Value Equations"}, {"code": "A8g", "skill": "Solve an equation with fractional exponents", "example": "Solve x^(2/3) = 4", "id": "yGkTmNwppvk", "len": "6:21", "title": "Solve Basic Equations with Rational Exponents Using Two Steps: Two Solutions x^(a/b)=c, even a"}, {"code": "A9a", "skill": "Solve a compound linear inequality", "example": "Solve −4 ≤ 5 − 3x ≤ 17", "id": "XenLzJmpso0", "len": "5:07", "title": "Ex 3: Solve a Compound Inequality Involving AND (Intersection)"}, {"code": "A9b", "skill": "Solve a quadratic inequality", "example": "Solve x² − x − 6 ≥ 0", "id": "ell-I8r9e6s", "len": "5:47", "title": "Solve a Quadratic Inequality with Two Terms (Greater Than and Factorable)"}, {"code": "A9c", "skill": "Solve a polynomial inequality", "example": "Solve x(x − 1)(x + 2) > 0", "id": "Gh7vIXoo0UA", "len": "6:12", "title": "Ex 1: Solve a Polynomial Inequality in Factored Form"}, {"code": "A9d", "skill": "Solve an absolute value inequality", "example": "Solve |x − 4| < 3", "id": "0cXxATY2S-k", "len": "6:05", "title": "Ex 1: Solve and Graph Basic Absolute Value inequalities"}, {"code": "A9e", "skill": "Solve a rational inequality", "example": "Solve (x + 2)/(x − 3) < 0", "id": "ZmWyCC46ZVg", "len": "4:41", "title": "Solve a rational Inequality Given Using Function Notation: (x-a)/(x-b) Greater Than 0"}, {"code": "A10a", "skill": "Exponents don't distribute over addition", "example": "True/False: (a + b)² = a² + b²", "id": "mEspMMDD7TU", "len": "1:27", "title": "Ex: Evaluate Expressions - Square of a Sum and the Sum of Squares"}, {"code": "A10b", "skill": "Product rule for exponents", "example": "True/False: x²·x³ = x⁶", "id": "P0UVIMy2nuI", "len": "3:34", "title": "Simplify Expressions Using the Product Rule of Exponents (Basic)"}, {"code": "A10c", "skill": "Square root of a sum", "example": "True/False: √(x² + 9) = x + 3", "id": "uxg40kIZx_4", "len": "4:08", "title": "Ex: Evaluate the Square Root of a Sum and the Sum of Square Roots on a Calculator"}, {"code": "A10d", "skill": "Splitting a fraction over its numerator", "example": "True/False: (a + b)/c = a/c + b/c", "id": "zRCG5sWlIvo", "len": "3:00", "title": "Ex: Divide a Binomial by a Monomial (09x-54)"}, {"code": "A10e", "skill": "Fractions don't split across the denominator", "example": "True/False: 1/x − 1/y = 1/(x − y)", "id": "S41l7sodWuI", "len": "5:29", "title": "Add or Subtract Basic Rational Expressions with Unlike Denominators"}, {"code": "A10f", "skill": "Simplifying a complex fraction (spot the error)", "example": "Check a simplification of a complex fraction", "id": "P5dfmX_FNPk", "len": "3:49", "title": "Ex 3: Simplify a Complex Fraction (Variables)"}]}, "B": {"title": "Diagnostic B: Analytic Geometry", "short": "Analytic Geometry", "skills": [{"code": "B1", "skill": "Slope from two points (including zero and undefined slope)", "example": "Find the slope through two points", "id": "in3NTcx11I8", "len": "5:16", "title": "Ex: Find the Slope Given Two Points and Describe the Line"}, {"code": "B2", "skill": "Equation of a line from a point and slope", "example": "Point (2, −5), slope −3", "id": "vut5b2fRQQ0", "len": "4:11", "title": "Ex: Find the Equation of a Line in Point Slope and Slope Intercept Form Given the Slope and a Point"}, {"code": "B3", "skill": "Horizontal and vertical lines", "example": "Line through (5, 3), horizontal or vertical", "id": "kdPWd_c3UXY", "len": "3:04", "title": "Ex: Find the Equation of a Horizontal and Vertical Line Given the Graph"}, {"code": "B4", "skill": "Parallel lines", "example": "Line through a point parallel to 2x − 4y = 3", "id": "TrONIeOpJHg", "len": "4:10", "title": "Ex 1: Find the Equation of a Line Parallel to a Given Line Passing Through a Given Point"}, {"code": "B5", "skill": "Perpendicular lines", "example": "Line through a point perpendicular to y = 3x − 1", "id": "H98iBqt1fFQ", "len": "5:11", "title": "Ex 1: Find the Equation of a Line Perpendicular to a Given Line Passing Through a Given Point"}, {"code": "B6", "skill": "Distance formula", "example": "Distance between two points", "id": "Vj7twkiUgf0", "len": "2:15", "title": "Example: Determine the Distance Between Two Points"}, {"code": "B7", "skill": "Midpoint formula", "example": "Midpoint of a segment", "id": "1Hf_bWSQsuc", "len": "2:20", "title": "Ex: Midpoint of a Segment"}, {"code": "B8", "skill": "Equation of a circle (center–radius form)", "example": "Write or read a circle's equation", "id": "Ngtrz1HCan4", "len": "5:20", "title": "Find the Center and Radius of a Circle Given the Equation in Standard Form"}, {"code": "B9", "skill": "Circle from its center and a point", "example": "Circle centered at a point, passing through another", "id": "k5Z3qb052Ek", "len": "4:31", "title": "Ex: Find Standard Equation of a Circle Given Center and Point on the Circle"}, {"code": "B10", "skill": "Circle: complete the square to find center and radius", "example": "Rewrite x² + y² + Dx + Ey + F = 0", "id": "Xmde2JLKAFQ", "len": "5:47", "title": "Ex 1: Write General Equation of a Circle in Standard Form"}, {"code": "B11", "skill": "Perpendicular bisector of a segment", "example": "Equation of the perpendicular bisector", "id": "MCYn-8VqoH4", "len": "5:27", "title": "Perpendicular Bisector of a Segment on the Coordinate Plane"}]}, "C": {"title": "Diagnostic C: Functions", "short": "Functions", "skills": [{"code": "C1", "skill": "Evaluate a function", "example": "If f(x) = x² − 5, find f(−2)", "id": "Ehkzu5Uv7O0", "len": "5:15", "title": "Evaluating Functions Using Function Notation (L9.3)"}, {"code": "C2", "skill": "Difference quotient", "example": "Simplify (f(x + h) − f(x))/h", "id": "Zn6G_vSNtNo", "len": "4:41", "title": "Ex 2: The Difference Quotient (Quadratic Function)"}, {"code": "C3", "skill": "Domain of a function", "example": "Domain of f(x) = √(4 − x)", "id": "nI9TDTVEJz0", "len": "9:33", "title": "Determine the Domain of Various Functions"}, {"code": "C4", "skill": "Transformations of graphs", "example": "How is y = f(x − 3) + 2 obtained from f?", "id": "An29CALYjAA", "len": "8:20", "title": "Functions Transformations: A Summary"}, {"code": "C5", "skill": "Quadratic functions: vertex and intercepts", "example": "Vertex of f(x) = (x − 2)² + 3", "id": "L8-7QepRSi8", "len": "9:00", "title": "Graphing Quadratic Functions in Standard Form (Vertex Form)"}, {"code": "C6", "skill": "Evaluate a piecewise function", "example": "Find f(−2) for a piecewise f", "id": "E2F2-gP-2qU", "len": "3:35", "title": "Ex: Determine Function Values for a Piecewise Defined Function"}, {"code": "C7", "skill": "Composition of functions", "example": "Find (f ∘ g)(x)", "id": "r_LssVS4NHk", "len": "4:38", "title": "Ex 1: Composition of Function"}]}, "D": {"title": "Diagnostic D: Trigonometry", "short": "Trigonometry", "skills": [{"code": "D1", "skill": "Convert degrees to radians", "example": "Convert 300° to radians", "id": "fMQ3l6V8kCo", "len": "5:25", "title": "Plot Positive Angles in Degrees in Standard Position and Convert to Radians."}, {"code": "D2", "skill": "Convert radians to degrees", "example": "Convert 5π/6 to degrees", "id": "SaGQq26jjf0", "len": "6:10", "title": "Plot Positive Angles in Radians in Standard Position and Convert to Degrees."}, {"code": "D3", "skill": "Arc length", "example": "Arc length for r = 12 cm, θ = 30°", "id": "qp0cATM2yys", "len": "3:07", "title": "Examples: Arc Length and Application of Arc Length"}, {"code": "D4", "skill": "Exact trig values on the unit circle", "example": "Find tan(π/3)", "id": "h7qZyY1VWEc", "len": "2:42", "title": "Examples: Determine Exact Trig Function Values With the Angle in Radians Using the Unit Circle"}, {"code": "D5", "skill": "Right-triangle trigonometry", "example": "sin θ = 5/13; find cos θ", "id": "65_o6v56aT8", "len": "2:18", "title": "Example: Determine Trig Function Value Given a Right Triangle"}, {"code": "D6", "skill": "Sum and difference identities", "example": "Find cos 75° using cos(45° + 30°)", "id": "39sfm75pZao", "len": "4:43", "title": "Example: Using The Sum and Difference Identity to Determine a Cosine Function Value"}, {"code": "D7", "skill": "Verifying trig identities (find the error)", "example": "Which step of the proof is wrong?", "id": "Zktxkfr9zJE", "len": "7:39", "title": "Verifying Trigonometric Identities: The Fundamental Identities"}, {"code": "D8", "skill": "Solve trig equations on [0, 2π]", "example": "Solve sin 2x = sin x", "id": "xqbMviYLy_k", "len": "3:41", "title": "Example 1: Solve a Trig Equation Using a Double Angle Identity"}, {"code": "D9", "skill": "Graphs of sine and cosine: amplitude, period, shifts", "example": "Amplitude of y = 1 + sin(2x)", "id": "8LFLhqijwOY", "len": "7:21", "title": "Describe and Graph a Transformation of the Sine Function (Period Not Pi)"}]}};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keys = Object.keys(DATA);
+const tabs = document.getElementById('tabs'), out = document.getElementById('out'),
+      status = document.getElementById('status'), q = document.getElementById('q');
+let cur = 'all';
+const total = keys.reduce((n, k) => n + DATA[k].skills.length, 0);
+const tabList = [['all', 'All', total]].concat(keys.map(k => [k, 'Test ' + k + ': ' + DATA[k].short, DATA[k].skills.length]));
+tabs.innerHTML = tabList.map(([k, label, n]) =>
+  `<button class="tab" role="tab" id="tab-${k}" aria-controls="out" aria-selected="false" data-k="${k}">${esc(label)}<span class="n">(${n})</span></button>`).join('');
+const play = '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="currentColor" opacity=".14"/><path d="M10.5 8v10l8-5z" fill="currentColor"/></svg>';
+const norm = s => s.toLowerCase().replace(/[−–]/g, '-');
+function render() {
+  const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+  let shown = 0, html = '';
+  for (const k of keys) {
+    if (cur !== 'all' && cur !== k) continue;
+    const d = DATA[k];
+    const list = d.skills.filter(s => { const hay = norm([s.code, s.skill, s.example, s.title].join(' ')); return words.every(w => hay.includes(w)); });
+    if (!list.length) continue;
+    shown += list.length;
+    html += `<section class="diag" aria-labelledby="h-${k}"><div class="diag-head"><h2 id="h-${k}">${esc(d.title)}</h2><span class="count">${list.length} of ${d.skills.length} skills</span></div><ul class="grid">` +
+      list.map(s => `<li class="card ${k}"><span class="code">${esc(s.code)}</span><h3>${esc(s.skill)}</h3><p class="ex">Like: ${esc(s.example)}</p><div class="vid">${play}<a href="https://youtu.be/${esc(s.id)}" target="_blank" rel="noopener" aria-label="Watch: ${esc(s.title)}, ${esc(s.len)}, opens YouTube in a new tab">${esc(s.title)}</a><span class="len">${esc(s.len)}</span></div></li>`).join('') +
+      `</ul></section>`;
+  }
+  out.innerHTML = html || `<div class="empty"><h2>No skills match “${esc(q.value)}”</h2><p>Try a shorter word such as factor, slope or radian, or choose All.</p></div>`;
+  status.textContent = shown ? `Showing ${shown} skill${shown === 1 ? '' : 's'}${words.length ? ' matching “' + q.value.trim() + '”' : ''}.` : '';
+  for (const b of tabs.querySelectorAll('button')) b.setAttribute('aria-selected', b.dataset.k === cur ? 'true' : 'false');
+}
+function fromHash() { const m = location.hash.match(/^#test-([a-d])$/i); cur = m ? m[1].toUpperCase() : 'all'; render(); }
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; cur = b.dataset.k;
+  try { history.replaceState(null, '', cur === 'all' ? location.pathname + location.search : '#test-' + cur.toLowerCase()); } catch (err) {}
+  render();
+});
+tabs.addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const bs = [...tabs.querySelectorAll('button')]; let i = bs.findIndex(b => b.dataset.k === cur);
+  i = (i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length; bs[i].focus(); bs[i].click();
+});
+q.addEventListener('input', render);
+document.getElementById('sf').addEventListener('submit', e => e.preventDefault());
+document.getElementById('clr').addEventListener('click', () => { q.value = ''; render(); q.focus(); });
+window.addEventListener('hashchange', fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
