@@ -315,6 +315,14 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
   display: none;
 }
 .part-answer.show { display: block; }
+.video-list { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: clamp(13px, 2vw, 14px); line-height: 1.45; }
+.video-codes { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--teal3); background: #e6f1f5; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
+.video-link { color: var(--teal3); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.video-link:hover { color: var(--teal2); }
+.video-len { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.video-more { font-size: 13px; font-weight: 700; color: var(--teal2); }
+.btn-video { background: #fff4d6; color: #5c3b00; border: 1px solid #f0d089; text-decoration: none; display: inline-block; }
+.btn-video:hover { background: #ffe9a8; }
 .part-hint {
   font-size: 13px; color: var(--muted); font-style: italic;
   margin-top: 5px; padding-top: 5px; border-top: 1px solid #c8e8d8;
@@ -1379,6 +1387,8 @@ const DATA = {
   ],
 };
 
+// ── Worked-example videos (one per skill; same videos as VideoLibrary.html and the MyOpenMath Help buttons) ──
+const VIDEOS = {"A1a": ["qB5PZzmjenI", "Ex: Evaluating Negative Numbers Raised to Powers", "2:59"], "A1b": ["qB5PZzmjenI", "Ex: Evaluating Negative Numbers Raised to Powers", "2:59"], "A1c": ["wjhilcad4J4", "Simplify Basic Expressions with Negative Exponents: -8^(-3), (-8)^(-3), 5y^(-1), (5y)^(-1)", "4:41"], "A1d": ["M4ERfViUEpA", "Ex: Simplify Exponential Expressions - Quotient Rule", "4:08"], "A1e": ["e5PJ9dCsV7I", "Ex: Negative Exponents - Fractions with Powers Raised to Powers", "5:54"], "A1f": ["_4xfC8EO-lg", "Ex 1: Simplify an Expression with a Negative Rational Exponent", "5:09"], "A2a": ["6MogonN1PRQ", "Subtracting Radicals That Requires Simplifying", "5:07"], "A2b": ["ESll81x3CSE", "Ex: Simplify Exponential Expressions - Product and Power Rule", "6:07"], "A2c": ["So4TL4qTwfU", "Ex: Simplify Quotients with Different Bases and Negative Exponents", "4:53"], "A3a": ["o5n1-J5dgcA", "Multiplying Polynomials", "8:32"], "A3b": ["_MrdEFnXNGA", "Multiply Binomials Using the FOIL Acronym", "4:17"], "A3c": ["nm5OIeRGz-I", "Ex: Multiply Radical Conjugates - Square Roots", "4:02"], "A3d": ["YCRNisuAKVI", "Find The Square of a Binomials (09x-53)", "2:36"], "A3e": ["9Ez1Hs5HhyQ", "How to expand a binomial raised to the 3 power", "2:52"], "A4a": ["Li9IBp5HrFA", "Ex: Factor a Difference of Squares", "4:19"], "A4b": ["KW05tQdgDTk", "Ex: Factor Trinomials When A is NOT Equal to 1 - Grouping Method", "4:22"], "A4c": ["RR5nj7RFSiU", "Ex 2: Intro to Factor By Grouping Technique", "3:37"], "A4d": ["tFSEpOB262M", "Ex 1: Factor a Sum or Difference of Cubes", "3:18"], "A4e": ["R6BzjR2O4z8", "Factor Expressions with Fractional Exponents", "6:41"], "A4f": ["-D8rtYiXaZY", "Ex: Factor a Difference of Squares with a Common Factor", "3:06"], "A5a": ["pG8bBkzdCPk", "Simplify Rational Expressions: (linear/quad) and (quad/quad)", "5:43"], "A5b": ["Hj6gF1SNttk", "Multiply Rational Expressions and Give the Domain", "6:41"], "A5c": ["Wk8ZZhE9ZjI", "Add Rational Expressions with Unlike Denominators and Give the Domain (Mono Denom)", "3:46"], "A5d": ["fAaqo8gGW9Y", "Ex 2: Simplify a Complex Fraction (Variables)", "5:49"], "A6a": ["vINRIRgeKqU", "Ex: Rationalize the Denominator of a Radical Expression - Conjugate", "4:42"], "A6b": ["on_fe-fxDng", "Determine a Limit Algebraically: Rationalize the Numerator", "5:50"], "A7a": ["GGaBapsvwiM", "Quadratic Function: Standard Form to Vertex Form (a=1)", "0:53"], "A7b": ["-ZhdzLEwUKY", "Ex: Write a Given Quadratic Function in Vertex Form (a not 1, no fractions)", "4:02"], "A8a": ["YqiJU1b1GDY", "Ex: Solving Linear Equations in One Variable with Parentheses", "4:30"], "A8b": ["gGA-dF_aQQQ", "Solve Rational Equations with Like Denominators", "6:13"], "A8c": ["zc2CpyRtjvY", "Solving Quadratic Equations by Factoring", "7:34"], "A8d": ["Nwx4ZO9Hopk", "Ex1: Quadratic Formula - Two Real Irrational Solutions", "4:17"], "A8e": ["EGktYcwBnxc", "Solve an Equation in Quadratic Form Using Substitution and Factoring (Degree 4, All Solutions)", "4:23"], "A8f": ["U-7fF-W8_xE", "Ex 1: Solving Absolute Value Equations", "2:53"], "A8g": ["yGkTmNwppvk", "Solve Basic Equations with Rational Exponents Using Two Steps: Two Solutions x^(a/b)=c, even a", "6:21"], "A9a": ["XenLzJmpso0", "Ex 3: Solve a Compound Inequality Involving AND (Intersection)", "5:07"], "A9b": ["ell-I8r9e6s", "Solve a Quadratic Inequality with Two Terms (Greater Than and Factorable)", "5:47"], "A9c": ["Gh7vIXoo0UA", "Ex 1: Solve a Polynomial Inequality in Factored Form", "6:12"], "A9d": ["0cXxATY2S-k", "Ex 1: Solve and Graph Basic Absolute Value inequalities", "6:05"], "A9e": ["ZmWyCC46ZVg", "Solve a rational Inequality Given Using Function Notation: (x-a)/(x-b) Greater Than 0", "4:41"], "A10a": ["mEspMMDD7TU", "Ex: Evaluate Expressions - Square of a Sum and the Sum of Squares", "1:27"], "A10b": ["P0UVIMy2nuI", "Simplify Expressions Using the Product Rule of Exponents (Basic)", "3:34"], "A10c": ["uxg40kIZx_4", "Ex: Evaluate the Square Root of a Sum and the Sum of Square Roots on a Calculator", "4:08"], "A10d": ["zRCG5sWlIvo", "Ex: Divide a Binomial by a Monomial (09x-54)", "3:00"], "A10e": ["S41l7sodWuI", "Add or Subtract Basic Rational Expressions with Unlike Denominators", "5:29"], "A10f": ["P5dfmX_FNPk", "Ex 3: Simplify a Complex Fraction (Variables)", "3:49"], "B1a": ["vut5b2fRQQ0", "Ex: Find the Equation of a Line in Point Slope and Slope Intercept Form Given the Slope and a Point", "4:11"], "B1b": ["kdPWd_c3UXY", "Ex: Find the Equation of a Horizontal and Vertical Line Given the Graph", "3:04"], "B1c": ["kdPWd_c3UXY", "Ex: Find the Equation of a Horizontal and Vertical Line Given the Graph", "3:04"], "B1d": ["TrONIeOpJHg", "Ex 1: Find the Equation of a Line Parallel to a Given Line Passing Through a Given Point", "4:10"], "B2a": ["k5Z3qb052Ek", "Ex: Find Standard Equation of a Circle Given Center and Point on the Circle", "4:31"], "B3a": ["Xmde2JLKAFQ", "Ex 1: Write General Equation of a Circle in Standard Form", "5:47"], "B4a": ["in3NTcx11I8", "Ex: Find the Slope Given Two Points and Describe the Line", "5:16"], "B4b": ["vut5b2fRQQ0", "Ex: Find the Equation of a Line in Point Slope and Slope Intercept Form Given the Slope and a Point", "4:11"], "B4c": ["1Hf_bWSQsuc", "Ex: Midpoint of a Segment", "2:20"], "B4d": ["Vj7twkiUgf0", "Example: Determine the Distance Between Two Points", "2:15"], "B4e": ["MCYn-8VqoH4", "Perpendicular Bisector of a Segment on the Coordinate Plane", "5:27"], "C2a": ["Zn6G_vSNtNo", "Ex 2: The Difference Quotient (Quadratic Function)", "4:41"], "C3a": ["nI9TDTVEJz0", "Determine the Domain of Various Functions", "9:33"], "C3b": ["nI9TDTVEJz0", "Determine the Domain of Various Functions", "9:33"], "C3c": ["nI9TDTVEJz0", "Determine the Domain of Various Functions", "9:33"], "C4a": ["An29CALYjAA", "Functions Transformations: A Summary", "8:20"], "C4b": ["An29CALYjAA", "Functions Transformations: A Summary", "8:20"], "C4c": ["An29CALYjAA", "Functions Transformations: A Summary", "8:20"], "C5a": ["An29CALYjAA", "Functions Transformations: A Summary", "8:20"], "C5b": ["An29CALYjAA", "Functions Transformations: A Summary", "8:20"], "C5c": ["An29CALYjAA", "Functions Transformations: A Summary", "8:20"], "C5d": ["L8-7QepRSi8", "Graphing Quadratic Functions in Standard Form (Vertex Form)", "9:00"], "C5e": ["An29CALYjAA", "Functions Transformations: A Summary", "8:20"], "C5f": ["An29CALYjAA", "Functions Transformations: A Summary", "8:20"], "C5g": ["An29CALYjAA", "Functions Transformations: A Summary", "8:20"], "C5h": ["An29CALYjAA", "Functions Transformations: A Summary", "8:20"], "C6a": ["E2F2-gP-2qU", "Ex: Determine Function Values for a Piecewise Defined Function", "3:35"], "C7a": ["r_LssVS4NHk", "Ex 1: Composition of Function", "4:38"], "C7b": ["r_LssVS4NHk", "Ex 1: Composition of Function", "4:38"], "C7c": ["r_LssVS4NHk", "Ex 1: Composition of Function", "4:38"], "D1a": ["fMQ3l6V8kCo", "Plot Positive Angles in Degrees in Standard Position and Convert to Radians.", "5:25"], "D1b": ["fMQ3l6V8kCo", "Plot Positive Angles in Degrees in Standard Position and Convert to Radians.", "5:25"], "D2a": ["SaGQq26jjf0", "Plot Positive Angles in Radians in Standard Position and Convert to Degrees.", "6:10"], "D2b": ["SaGQq26jjf0", "Plot Positive Angles in Radians in Standard Position and Convert to Degrees.", "6:10"], "D3a": ["qp0cATM2yys", "Examples: Arc Length and Application of Arc Length", "3:07"], "D4a": ["h7qZyY1VWEc", "Examples: Determine Exact Trig Function Values With the Angle in Radians Using the Unit Circle", "2:42"], "D4b": ["h7qZyY1VWEc", "Examples: Determine Exact Trig Function Values With the Angle in Radians Using the Unit Circle", "2:42"], "D4c": ["h7qZyY1VWEc", "Examples: Determine Exact Trig Function Values With the Angle in Radians Using the Unit Circle", "2:42"], "D5a": ["65_o6v56aT8", "Example: Determine Trig Function Value Given a Right Triangle", "2:18"], "D5b": ["65_o6v56aT8", "Example: Determine Trig Function Value Given a Right Triangle", "2:18"], "D6a": ["39sfm75pZao", "Example: Using The Sum and Difference Identity to Determine a Cosine Function Value", "4:43"], "D7a": ["Zktxkfr9zJE", "Verifying Trigonometric Identities: The Fundamental Identities", "7:39"], "D7b": ["Zktxkfr9zJE", "Verifying Trigonometric Identities: The Fundamental Identities", "7:39"], "D8a": ["xqbMviYLy_k", "Example 1: Solve a Trig Equation Using a Double Angle Identity", "3:41"], "D9a": ["8LFLhqijwOY", "Describe and Graph a Transformation of the Sine Function (Period Not Pi)", "7:21"]};
 let currentTest = 'A';
 let currentProb = null;
 
@@ -1497,6 +1507,22 @@ function showResult(p, i) {
     </div>`;
   }
 
+  // Worked-example videos for this problem's skills
+  if (p.parts && p.parts.length) {
+    const seen = new Set(), vids = [];
+    p.parts.forEach(pt => { const v = VIDEOS[pt.code]; if (v && !seen.has(v[0])) { seen.add(v[0]); vids.push({ codes: [pt.code], v }); } else if (v) { vids.find(x => x.v[0] === v[0]).codes.push(pt.code); } });
+    if (vids.length) {
+      html += `<div class="resource-row">
+      <div class="resource-icon icon-app" aria-hidden="true">▶️</div>
+      <div class="resource-content">
+        <div class="resource-label">Watch a worked example</div>
+        <ul class="video-list">${vids.map(x => `<li><span class="video-codes">${x.codes.join(', ')}</span> <a class="video-link" href="https://youtu.be/${x.v[0]}" target="_blank" rel="noopener" aria-label="Watch: ${x.v[1].replace(/"/g, '&quot;')}, ${x.v[2]}, opens YouTube in a new tab">${x.v[1]}</a> <span class="video-len">${x.v[2]}</span></li>`).join('')}</ul>
+        <a class="video-more" href="VideoLibrary.html#test-${currentTest.toLowerCase()}" target="_blank" rel="noopener">Browse all Test ${currentTest} videos in the Video Library →</a>
+      </div>
+    </div>`;
+    }
+  }
+
   // Legacy AI prompts section (for items that have topic-level prompts)
   if (p.prompts) {
     const pr = p.prompts;
@@ -1569,6 +1595,7 @@ function showResult(p, i) {
                 <button class="part-btn btn-problem" onclick="toggleProblem('${uid}', this)">Show Problem</button>
                 <button class="part-btn btn-answer" onclick="toggleAnswer('${uid}', this)" style="display:none">Show Answer</button>
                 <button class="part-btn btn-ai" onclick="copyAIPrompt(this, '${escapeAIPrompt(pt.ai)}')">AI Practice ↗</button>
+                ${VIDEOS[pt.code] ? `<a class="part-btn btn-video" href="https://youtu.be/${VIDEOS[pt.code][0]}" target="_blank" rel="noopener" aria-label="Video for ${pt.code}: ${VIDEOS[pt.code][1].replace(/"/g, '&quot;')}, opens YouTube in a new tab">▶ Video</a>` : ''}
               </div>
               <div class="part-problem" id="${uid}_q">${pt.q}</div>
               <div class="part-answer" id="${uid}_a">
@@ -1692,8 +1719,15 @@ function fallbackCopy(text, cb) {
   if (cb) cb();
 }
 
-// Init
+// Init (a link like DiagnosticLookup.html#test-b opens on that test)
 renderGrid();
+(function () {
+  const m = location.hash.match(/^#test-([a-d])$/i);
+  if (!m) return;
+  const t = m[1].toUpperCase();
+  const btn = [...document.querySelectorAll('.tab-btn')].find(b => (b.getAttribute('onclick') || '').includes("'" + t + "'"));
+  if (btn) selectTest(t, btn);
+})();
 </script>
 </body>
 </html>
