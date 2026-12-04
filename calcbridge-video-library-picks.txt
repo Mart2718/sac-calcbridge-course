@@ -1,0 +1,76 @@
+# CalcBridge Video Library — one video per diagnostic skill
+# Format: skill code | YouTube video ID | length | video title
+# Library page: https://claude.ai/artifact/8rK6oBtq7YUme2ou2grG58
+A1a|qB5PZzmjenI|2:59|Ex: Evaluating Negative Numbers Raised to Powers
+A1b|qB5PZzmjenI|2:59|Ex: Evaluating Negative Numbers Raised to Powers
+A1c|wjhilcad4J4|4:41|Simplify Basic Expressions with Negative Exponents: -8^(-3), (-8)^(-3), 5y^(-1), (5y)^(-1)
+A1d|M4ERfViUEpA|4:08|Ex: Simplify Exponential Expressions - Quotient Rule
+A1e|e5PJ9dCsV7I|5:54|Ex: Negative Exponents - Fractions with Powers Raised to Powers
+A1f|_4xfC8EO-lg|5:09|Ex 1: Simplify an Expression with a Negative Rational Exponent
+A2a|6MogonN1PRQ|5:07|Subtracting Radicals That Requires Simplifying
+A2b|ESll81x3CSE|6:07|Ex: Simplify Exponential Expressions - Product and Power Rule
+A2c|So4TL4qTwfU|4:53|Ex: Simplify Quotients with Different Bases and Negative Exponents
+A3a|o5n1-J5dgcA|8:32|Multiplying Polynomials
+A3b|_MrdEFnXNGA|4:17|Multiply Binomials Using the FOIL Acronym
+A3c|nm5OIeRGz-I|4:02|Ex: Multiply Radical Conjugates - Square Roots
+A3d|YCRNisuAKVI|2:36|Find The Square of a Binomials (09x-53)
+A3e|9Ez1Hs5HhyQ|2:52|How to expand a binomial raised to the 3 power
+A4a|Li9IBp5HrFA|4:19|Ex: Factor a Difference of Squares
+A4b|KW05tQdgDTk|4:22|Ex: Factor Trinomials When A is NOT Equal to 1 - Grouping Method
+A4c|RR5nj7RFSiU|3:37|Ex 2: Intro to Factor By Grouping Technique
+A4d|tFSEpOB262M|3:18|Ex 1: Factor a Sum or Difference of Cubes
+A4e|R6BzjR2O4z8|6:41|Factor Expressions with Fractional Exponents
+A4f|-D8rtYiXaZY|3:06|Ex: Factor a Difference of Squares with a Common Factor
+A5a|pG8bBkzdCPk|5:43|Simplify Rational Expressions: (linear/quad) and (quad/quad)
+A5b|Hj6gF1SNttk|6:41|Multiply Rational Expressions and Give the Domain
+A5c|Wk8ZZhE9ZjI|3:46|Add Rational Expressions with Unlike Denominators and Give the Domain (Mono Denom)
+A5d|fAaqo8gGW9Y|5:49|Ex 2: Simplify a Complex Fraction (Variables)
+A6a|vINRIRgeKqU|4:42|Ex: Rationalize the Denominator of a Radical Expression - Conjugate
+A6b|on_fe-fxDng|5:50|Determine a Limit Algebraically: Rationalize the Numerator
+A7a|GGaBapsvwiM|0:53|Quadratic Function: Standard Form to Vertex Form (a=1)
+A7b|-ZhdzLEwUKY|4:02|Ex: Write a Given Quadratic Function in Vertex Form (a not 1, no fractions)
+A8a|YqiJU1b1GDY|4:30|Ex: Solving Linear Equations in One Variable with Parentheses
+A8b|gGA-dF_aQQQ|6:13|Solve Rational Equations with Like Denominators
+A8c|zc2CpyRtjvY|7:34|Solving Quadratic Equations by Factoring
+A8d|Nwx4ZO9Hopk|4:17|Ex1: Quadratic Formula - Two Real Irrational Solutions
+A8e|EGktYcwBnxc|4:23|Solve an Equation in Quadratic Form Using Substitution and Factoring (Degree 4, All Solutions)
+A8f|U-7fF-W8_xE|2:53|Ex 1: Solving Absolute Value Equations
+A8g|yGkTmNwppvk|6:21|Solve Basic Equations with Rational Exponents Using Two Steps: Two Solutions x^(a/b)=c, even a
+A9a|XenLzJmpso0|5:07|Ex 3: Solve a Compound Inequality Involving AND (Intersection)
+A9b|ell-I8r9e6s|5:47|Solve a Quadratic Inequality with Two Terms (Greater Than and Factorable)
+A9c|Gh7vIXoo0UA|6:12|Ex 1: Solve a Polynomial Inequality in Factored Form
+A9d|0cXxATY2S-k|6:05|Ex 1: Solve and Graph Basic Absolute Value inequalities
+A9e|ZmWyCC46ZVg|4:41|Solve a rational Inequality Given Using Function Notation: (x-a)/(x-b) Greater Than 0
+A10a|mEspMMDD7TU|1:27|Ex: Evaluate Expressions - Square of a Sum and the Sum of Squares
+A10b|P0UVIMy2nuI|3:34|Simplify Expressions Using the Product Rule of Exponents (Basic)
+A10c|uxg40kIZx_4|4:08|Ex: Evaluate the Square Root of a Sum and the Sum of Square Roots on a Calculator
+A10d|zRCG5sWlIvo|3:00|Ex: Divide a Binomial by a Monomial (09x-54)
+A10e|S41l7sodWuI|5:29|Add or Subtract Basic Rational Expressions with Unlike Denominators
+A10f|P5dfmX_FNPk|3:49|Ex 3: Simplify a Complex Fraction (Variables)
+B1|in3NTcx11I8|5:16|Ex: Find the Slope Given Two Points and Describe the Line
+B2|vut5b2fRQQ0|4:11|Ex: Find the Equation of a Line in Point Slope and Slope Intercept Form Given the Slope and a Point
+B3|kdPWd_c3UXY|3:04|Ex: Find the Equation of a Horizontal and Vertical Line Given the Graph
+B4|TrONIeOpJHg|4:10|Ex 1: Find the Equation of a Line Parallel to a Given Line Passing Through a Given Point
+B5|H98iBqt1fFQ|5:11|Ex 1: Find the Equation of a Line Perpendicular to a Given Line Passing Through a Given Point
+B6|Vj7twkiUgf0|2:15|Example: Determine the Distance Between Two Points
+B7|1Hf_bWSQsuc|2:20|Ex: Midpoint of a Segment
+B8|Ngtrz1HCan4|5:20|Find the Center and Radius of a Circle Given the Equation in Standard Form
+B9|k5Z3qb052Ek|4:31|Ex: Find Standard Equation of a Circle Given Center and Point on the Circle
+B10|Xmde2JLKAFQ|5:47|Ex 1: Write General Equation of a Circle in Standard Form
+B11|MCYn-8VqoH4|5:27|Perpendicular Bisector of a Segment on the Coordinate Plane
+C1|Ehkzu5Uv7O0|5:15|Evaluating Functions Using Function Notation (L9.3)
+C2|Zn6G_vSNtNo|4:41|Ex 2: The Difference Quotient (Quadratic Function)
+C3|nI9TDTVEJz0|9:33|Determine the Domain of Various Functions
+C4|An29CALYjAA|8:20|Functions Transformations: A Summary
+C5|L8-7QepRSi8|9:00|Graphing Quadratic Functions in Standard Form (Vertex Form)
+C6|E2F2-gP-2qU|3:35|Ex: Determine Function Values for a Piecewise Defined Function
+C7|r_LssVS4NHk|4:38|Ex 1: Composition of Function
+D1|fMQ3l6V8kCo|5:25|Plot Positive Angles in Degrees in Standard Position and Convert to Radians.
+D2|SaGQq26jjf0|6:10|Plot Positive Angles in Radians in Standard Position and Convert to Degrees.
+D3|qp0cATM2yys|3:07|Examples: Arc Length and Application of Arc Length
+D4|h7qZyY1VWEc|2:42|Examples: Determine Exact Trig Function Values With the Angle in Radians Using the Unit Circle
+D5|65_o6v56aT8|2:18|Example: Determine Trig Function Value Given a Right Triangle
+D6|39sfm75pZao|4:43|Example: Using The Sum and Difference Identity to Determine a Cosine Function Value
+D7|Zktxkfr9zJE|7:39|Verifying Trigonometric Identities: The Fundamental Identities
+D8|xqbMviYLy_k|3:41|Example 1: Solve a Trig Equation Using a Double Angle Identity
+D9|8LFLhqijwOY|7:21|Describe and Graph a Transformation of the Sine Function (Period Not Pi)
