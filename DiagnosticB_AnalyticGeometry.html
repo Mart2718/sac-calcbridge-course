@@ -812,11 +812,6 @@
   </div>
 </div>
 
-<section aria-labelledby="next-step-title" style="margin:32px 0 8px;background:#0a3f52;color:#ffffff;border-radius:14px;padding:22px 24px;">
-  <h2 id="next-step-title" style="font-size:20px;margin:0 0 6px;color:#ffffff;">Next step: find help for what you missed</h2>
-  <p style="margin:0 0 14px;color:#e3eef2;font-size:15px;line-height:1.6;">For every part you rated <strong>Almost</strong> or <strong>Need Practice</strong>, open the help tool. Pick the problem number to see the course lessons, a short worked-example video, practice problems and AI coaching for that skill.</p>
-  <a href="DiagnosticLookup.html#test-b" style="display:inline-block;background:#FFD166;color:#0a3f52;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:8px;font-size:15px;">Where Can I Find Help? (Test B) →</a>
-</section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -908,9 +903,12 @@ function updatePlan() {
         const el = document.querySelector(`.part[data-id="${id}"]`);
         const label = el.querySelector('.part-label').textContent;
         const qnum  = el.closest('.q-section').querySelector('.q-num').textContent;
-        div.innerHTML += `<div class="plan-item"><span>Q${qnum}${label}</span> — ${el.dataset.qtxt}</div>`;
+        div.innerHTML += `<div class="plan-item"><span>Q${qnum}${label}</span> — $${el.dataset.qtxt}$</div>`;
       });
     }
+  });
+  renderMathInElement(document.querySelector('.study-plan-body'), {
+    delimiters: [{left: '$', right: '$', display: false}]
   });
 }
 
